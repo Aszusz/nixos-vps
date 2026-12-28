@@ -1,8 +1,8 @@
 {
-  description = "NixOS on OVH VPS";
+  description = "NixOS configuration for the Zenyx VPS";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     disko = {
       url = "github:nix-community/disko";
@@ -11,13 +11,13 @@
   };
 
   outputs = { nixpkgs, disko, ... }: {
-    nixosConfigurations.ovh-vps = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.zenyx-vps = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
         disko.nixosModules.disko
-        ./disk-config.nix
-        ./configuration.nix
-        ./hardware-configuration.nix
+        ./hosts/zenyx-vps/disk-config.nix
+        ./hosts/zenyx-vps/configuration.nix
+        ./hosts/zenyx-vps/hardware-configuration.nix
       ];
     };
   };

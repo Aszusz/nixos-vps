@@ -1,14 +1,11 @@
-# AGENTS.md
+# Agent guidance
 
-Guidance for agents working on this VPS configuration.
-
-- This repo manages the NixOS VPS `ovh-vps` via `flake.nix` and `configuration.nix`.
-- Use `ssh ovh-vps` for administration. This should connect over Tailscale as user `adrian`.
-- If `ssh ovh-vps` fails with `Permission denied (publickey)` but the key exists, run `ssh-add --apple-load-keychain` and retry before diagnosing the VPS.
-- Do not reopen public SSH. Port `22` must remain available only on `tailscale0`.
-- Public ports should stay limited to web traffic: `80` and `443`, plus Tailscale UDP `41641`.
-- Deploy by pushing to `main`, then running on the VPS: `sudo systemctl start pull-nixos-config.service && sudo nixos-rebuild switch --flake /etc/nixos#ovh-vps`.
-- Validate local changes before deploy with `nix flake check`.
-- After deploy, verify `ssh ovh-vps`, `systemctl is-active sshd tailscaled nginx`, and `curl https://typestrict.dev/`.
-- Root SSH login is intentionally disabled. Use `adrian` with passwordless sudo.
-- Do not edit `hardware-configuration.nix` unless hardware/platform details change.
+- This repo configures the new Zenyx VPS as `zenyx-vps`; the old OVH host and apps are gone.
+- Use Nix tooling in the `nixos/nix` Docker image; do not install Nix/NixOS on the workstation unless the user approves an unavoidable need.
+- The installed host is NixOS 26.11 on an x86_64 QEMU VM with an 80 GB `/dev/sda`, legacy BIOS, static IPv4 `103.102.135.28/24` on `ens18`, and gateway `103.102.135.1`.
+- Tailscale is joined at `100.118.198.102`. SSH is key-only and allowed only through `tailscale0`; public TCP/22 is blocked.
+- Any future Disko run will erase `/dev/sda`. Verify the device, network settings, and provider recovery access before reinstalling.
+- GitHub `origin/main` is the source of truth. Deploy only pushed revisions by fast-forwarding `/etc/nixos/zenyx-vps` on the VPS, then running `nixos-rebuild switch --flake /etc/nixos/zenyx-vps#zenyx-vps`.
+- Keep secrets out of the repo. The private SSH key lives at `~/.ssh/zenyx-vps`.
+- Docker/Compose is the app platform. App stacks and deployment wiring are deferred.
+- Validate configuration changes with `nix flake check` in the Nix container before installing or switching.
