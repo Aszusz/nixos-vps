@@ -21,6 +21,7 @@
   };
 
   networking.firewall = {
+    allowedTCPPorts = [ 80 443 ];
     allowedUDPPorts = [ 41641 ];
     interfaces.tailscale0.allowedTCPPorts = [ 22 ];
   };
@@ -41,6 +42,13 @@
       PermitRootLogin = "no";
       X11Forwarding = false;
     };
+  };
+
+  services.caddy = {
+    enable = true;
+    virtualHosts."fullstack.typestrict.dev".extraConfig = ''
+      reverse_proxy 127.0.0.1:18080
+    '';
   };
 
   services.tailscale.enable = true;
