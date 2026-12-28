@@ -7,5 +7,5 @@
 - Any future Disko run will erase `/dev/sda`. Verify the device, network settings, and provider recovery access before reinstalling.
 - GitHub `origin/main` is the source of truth. Deploy only pushed revisions by fast-forwarding `/etc/nixos/zenyx-vps` on the VPS, then running `nixos-rebuild switch --flake /etc/nixos/zenyx-vps#zenyx-vps`.
 - Keep secrets out of the repo. The private SSH key lives at `~/.ssh/zenyx-vps`.
-- Docker/Compose is the app platform. App stacks and deployment wiring are deferred.
+- Docker/Compose is the app platform. The app repo is `Aszusz/zero-to-fullstack`; its app-only `.env` lives at `/srv/apps/zero-to-fullstack/.env` on the VPS and must never enter Git. The `deploy` account has Docker access but no sudo; Docker-group access is effectively root-equivalent.
 - Validate configuration changes with `nix flake check` in the Nix container before installing or switching.

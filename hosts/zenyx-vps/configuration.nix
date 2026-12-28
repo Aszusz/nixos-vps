@@ -32,7 +32,7 @@
     settings = {
       AllowAgentForwarding = false;
       AllowTcpForwarding = false;
-      AllowUsers = [ "adrian" ];
+      AllowUsers = [ "adrian" "deploy" ];
       AuthenticationMethods = "publickey";
       KbdInteractiveAuthentication = false;
       LoginGraceTime = "20s";
@@ -59,6 +59,14 @@
     extraGroups = [ "wheel" "docker" ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICakYSDgYh5ml8y3yWOMN/uMeo4Bbw8HJmXndDJDDUZA adrian@zenyx-vps"
+    ];
+  };
+
+  users.users.deploy = {
+    isNormalUser = true;
+    extraGroups = [ "docker" ];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOYAHWhcOjPcgWkurXDA/WKMwA223MVfq9MYKCbZq3GJ github-actions zero-to-fullstack"
     ];
   };
 

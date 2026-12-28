@@ -9,8 +9,8 @@ NixOS host configuration for the new Zenyx VPS. The host provides Docker and the
 - Legacy BIOS; static IPv4 `103.102.135.28/24` on `ens18`, gateway `103.102.135.1`
 - Tailscale joined; tailnet IP `100.118.198.102`
 - SSH is key-only and allowed only on `tailscale0`; public TCP/22 is blocked. UDP/41641 is allowed for Tailscale.
-- Caddy serves `fullstack.typestrict.dev` over HTTPS and proxies to loopback port `18080`; that app upstream is not deployed yet.
-- Docker and Compose are enabled; the app stack and its deployment integration remain deferred.
+- Caddy serves `fullstack.typestrict.dev` over HTTPS and proxies to loopback port `18080`.
+- Docker and Compose are enabled. A dedicated non-sudo `deploy` user is intended for app deployment; Docker-group access is effectively root-equivalent.
 
 **Running Disko again will erase `/dev/sda` and all data on it.** Verify the device and provider recovery access before any reinstall.
 
