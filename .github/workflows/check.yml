@@ -1,0 +1,28 @@
+name: Nix flake check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  flake-check:
+    name: Nix flake check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Evaluate and build the NixOS configuration
+        run: |
+          set -euo pipefail
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/repo:ro" \
+            -w / \
+            nixos/nix:latest \
+            sh -c 'cp -r /repo /tmp/nixos-vps-check && cd /tmp/nixos-vps-check && nix --extra-experimental-features "nix-command flakes" flake check'

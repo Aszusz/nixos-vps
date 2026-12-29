@@ -30,4 +30,4 @@ ssh -i ~/.ssh/zenyx-vps -o HostKeyAlias=103.102.135.28 adrian@100.118.198.102 \
   'sudo git -C /etc/nixos/zenyx-vps pull --ff-only origin main && sudo nixos-rebuild switch --flake /etc/nixos/zenyx-vps#zenyx-vps'
 ```
 
-The VPS keeps a root-owned Git clone at `/etc/nixos/zenyx-vps`; the command fast-forwards it, then rebuilds and switches. SSH is key-only and tailnet-only. The old Ubuntu password did not carry over; `adrian` has passwordless sudo. Keep secrets and private keys out of this repository.
+The VPS keeps a root-owned Git clone at `/etc/nixos/zenyx-vps`; the command fast-forwards it, then rebuilds and switches. SSH is key-only and tailnet-only. The old Ubuntu password did not carry over; `adrian` has passwordless sudo. Pull requests and pushes run a Nix flake check only; they do not activate changes on the VPS. Keep secrets and private keys out of this repository.
