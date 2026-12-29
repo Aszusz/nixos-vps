@@ -49,6 +49,9 @@
     virtualHosts."fullstack.typestrict.dev".extraConfig = ''
       reverse_proxy 127.0.0.1:18080
     '';
+    virtualHosts."fullstack.staging.typestrict.dev".extraConfig = ''
+      reverse_proxy 127.0.0.1:18081
+    '';
   };
 
   services.tailscale.enable = true;
