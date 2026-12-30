@@ -44,6 +44,11 @@
     };
   };
 
+  systemd.tmpfiles.rules = [
+    "d /var/www 0755 root root -"
+    "d /var/www/observability-guide 0755 root root -"
+  ];
+
   services.caddy = {
     enable = true;
     virtualHosts."fullstack.typestrict.dev".extraConfig = ''
@@ -51,6 +56,11 @@
     '';
     virtualHosts."fullstack.staging.typestrict.dev".extraConfig = ''
       reverse_proxy 127.0.0.1:18081
+    '';
+    virtualHosts."observability.typestrict.dev".extraConfig = ''
+      root * /var/www/observability-guide
+      encode zstd gzip
+      file_server
     '';
   };
 
